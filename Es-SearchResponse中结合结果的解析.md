@@ -51,7 +51,7 @@ public class TestSearchResposeParse {
     
     public List<Map<String,Object>> covenValue(Aggregation value) throws SqlParseException {
         List<Map<String,Object>> list = new ArrayList<>();
-
+           //根据聚合结果的 类型做出 不同的处理  如果聚合是 Nest类型 则需要 递归
         if (value instanceof InternalNumericMetricsAggregation.SingleValue) {
             String name = ((InternalNumericMetricsAggregation.SingleValue) value).getName();
             Map<String,Object> map = new HashMap<>();
