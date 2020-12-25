@@ -151,3 +151,79 @@ GET book_shop/_search
     }
 }
 ```
+**拓展**
+fielddata 与 keyword 的聚合比较 
+* 为某个text字段开启fielddata字段后,聚合分析操作会对这个字段的所有分词分别进行分别聚合,但是获得大部分情况不是我们所需要的的
+* 使用keyword内置字段,不会对相关的分词进行聚合,结果可能会更有用
+所以推荐使用 text类型字段的内置keyword进行聚合操作
+### 4.2 嵌套聚合
+#### 4.2.1 先分组再聚合操作
+```json
+GET book_shop/_search
+{
+    "size": 0, 
+    "aggs": {
+        "group_by_tags": {
+            "terms": { "field": "tags.keyword" },
+            "aggs": {
+                "avg_price": {
+                    "avg": { "field": "price" }
+                }
+            }
+        }
+    }
+}
+```
+#### 4.2.2分组统计再排序
+```json
+.2 先分组, 再统计, 最后排序
+```json
+GET book_shop//_search
+{
+    "size": 0,
+    "aggs": {
+        "all_tags": {
+            "terms": {
+                "field": "tags.keyword", 
+                "order": { "avg_price": "desc" } // 根据下述统计的结果排序
+            },
+            "aggs": {
+                "avg_price": {
+                    "avg": { "field": "price" }
+                }
+            }
+        }
+    }
+}
+```
+#### 4.2.3分组 组内再分组然后统计排序
+```json
+GET book_shop/_search
+{
+    "size": 0, 
+    "aggs": {
+        "group_by_price": {
+            "range": {
+                "field": "price",   #先分组
+                "ranges": [
+                    { "from": 00,  "to": 100 },
+                    { "from": 100, "to": 150 }
+                ]
+            }, 
+            "aggs": {  #组内在分组
+                "group_by_tags": {
+                    "terms": { 
+                    "field": "tags.keyword",
+                     "order": { "avg_price": "desc" }
+                           }, 
+                    "aggs": {#再统计
+                        "avg_price": {
+                            "avg": { "field": "price" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
