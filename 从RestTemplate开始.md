@@ -1,4 +1,7 @@
 # 从ResTemplate开始
+> 来源摘抄自:https://blog.csdn.net/f641385712/article/details/100713622
+
+
 ## RestTemplate 相关组件
 1. ClinetHttpRequestFactory
 2. ClientHttpRequestIntereptor
@@ -69,3 +72,5 @@ public class SimpleClientHttpRequestFactory implements ClientHttpRequestFactory,
 }
 
 ```
+
+
