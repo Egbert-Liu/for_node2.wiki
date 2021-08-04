@@ -9,3 +9,6 @@ nohup java
 -XX:+PreserveFramePointer
 -Xms2G -Xmx4G -jar collector_00*.jar >>console.log 2>&1 &
 ```
+
+关于 `nohup` 相关讲解 链接
+[nohup讲解](https://www.cnblogs.com/heroinss/p/11592860.html)
