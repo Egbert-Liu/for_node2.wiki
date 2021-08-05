@@ -12,3 +12,5 @@ nohup java
 
 关于 `nohup` 相关讲解 链接
 [nohup讲解](https://www.cnblogs.com/heroinss/p/11592860.html)
+
+关于`netty` 简单讲解 链接 [netty简单](https://blog.csdn.net/weixin_39740283/article/details/111281330)
